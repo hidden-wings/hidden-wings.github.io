@@ -1,1 +1,39 @@
-{"base":"/","mode":"public","origin":"https://hidden-wings.github.io","owner":"hidden-wings","site":"hidden-wings.github.io","sources":["hiddenwings-records-001"],"submissions":"closed","updated":"2026-12-29"}
+{
+  "origin": "https://hidden-wings.github.io",
+  "base": "/",
+  "owner": "hidden-wings",
+  "site": "hidden-wings.github.io",
+  "sources": [
+    "hiddenwings-records-math-stat",
+    "hiddenwings-records-physics-astronomy",
+    "hiddenwings-records-chemistry",
+    "hiddenwings-records-materials",
+    "hiddenwings-records-life-sciences",
+    "hiddenwings-records-medicine-health",
+    "hiddenwings-records-environment-earth",
+    "hiddenwings-records-engineering",
+    "hiddenwings-records-computer-data",
+    "hiddenwings-records-social-sciences",
+    "hiddenwings-records-humanities",
+    "hiddenwings-records-interdisciplinary-other"
+  ],
+  "fields": {
+    "math": "hiddenwings-records-math-stat",
+    "phys": "hiddenwings-records-physics-astronomy",
+    "chem": "hiddenwings-records-chemistry",
+    "mat": "hiddenwings-records-materials",
+    "life": "hiddenwings-records-life-sciences",
+    "med": "hiddenwings-records-medicine-health",
+    "env": "hiddenwings-records-environment-earth",
+    "eng": "hiddenwings-records-engineering",
+    "cs": "hiddenwings-records-computer-data",
+    "soc": "hiddenwings-records-social-sciences",
+    "hum": "hiddenwings-records-humanities",
+    "other": "hiddenwings-records-interdisciplinary-other"
+  },
+  "submissions": "paused",
+  "updated": "2026-12-29",
+  "contact": "jiakangji2@gmail.com",
+  "founder": "Augustus Ji（季佳康）",
+  "homepage": "https://augustusji.github.io/"
+}
