@@ -1,1 +1,74 @@
-[{"accepting":true,"commit":"792773227e1c30c8cdf83a9e445eddc81dfc1b16","owner":"hidden-wings","repo":"hiddenwings-records-001"}]
+[
+  {
+    "owner": "hidden-wings",
+    "repo": "hiddenwings-records-math-stat",
+    "commit": "23a52c2a401d045f27dd2ebfe2c178f373cb539b",
+    "accepting": true
+  },
+  {
+    "owner": "hidden-wings",
+    "repo": "hiddenwings-records-physics-astronomy",
+    "commit": "f6a90849d55a504f329a833d5551f132f6c04910",
+    "accepting": true
+  },
+  {
+    "owner": "hidden-wings",
+    "repo": "hiddenwings-records-chemistry",
+    "commit": "8478e2d94ee7ea4c4567474694679e76f2fae961",
+    "accepting": true
+  },
+  {
+    "owner": "hidden-wings",
+    "repo": "hiddenwings-records-materials",
+    "commit": "3a501f0197ddbc257263b590fbf3522958fc0a88",
+    "accepting": true
+  },
+  {
+    "owner": "hidden-wings",
+    "repo": "hiddenwings-records-life-sciences",
+    "commit": "4978480a98e489f98ece2d095d16b2c75f2736aa",
+    "accepting": true
+  },
+  {
+    "owner": "hidden-wings",
+    "repo": "hiddenwings-records-medicine-health",
+    "commit": "1442a287cb108d4dd5035f9c43e0ca393577f78c",
+    "accepting": true
+  },
+  {
+    "owner": "hidden-wings",
+    "repo": "hiddenwings-records-environment-earth",
+    "commit": "1e48c6dd13e8bc9ac5de40a5cff85b3c614e5adc",
+    "accepting": true
+  },
+  {
+    "owner": "hidden-wings",
+    "repo": "hiddenwings-records-engineering",
+    "commit": "62cae686b823a8dbd05db0c4e592c4c1375c2a87",
+    "accepting": true
+  },
+  {
+    "owner": "hidden-wings",
+    "repo": "hiddenwings-records-computer-data",
+    "commit": "18185efec48e9e35419aadae7db5120bb92ce429",
+    "accepting": true
+  },
+  {
+    "owner": "hidden-wings",
+    "repo": "hiddenwings-records-social-sciences",
+    "commit": "af09675357726f5c986c35d4449ae1577d014183",
+    "accepting": true
+  },
+  {
+    "owner": "hidden-wings",
+    "repo": "hiddenwings-records-humanities",
+    "commit": "1852921e5db3508ee35074f31b6ea970f9813c40",
+    "accepting": true
+  },
+  {
+    "owner": "hidden-wings",
+    "repo": "hiddenwings-records-interdisciplinary-other",
+    "commit": "36ff1cdccc130c40b213e982c92e47e480d0723b",
+    "accepting": true
+  }
+]
