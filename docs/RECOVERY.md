@@ -1,7 +1,19 @@
-# Recovery
+# 更正、暂缓、撤回与恢复
 
-Build a fresh directory from verified mirrors of the main and content repositories and their full commit IDs. Keep the current notice ledger and checksum independently. Refuse recovery without that ledger. Reapply every later hold or withdrawal before a build. Compare the regenerated files, checksums, counts, versions, archive paths, both languages and downloads. Never publish a stale build as a rollback.
+## 处置
 
-When a source is unavailable, keep the last verified release for ordinary failures. For an urgent removal use python tools/build.py --maintenance in an isolated checkout and deploy only the minimal notice, or unpublish the project site. Revoke exposed credentials promptly. Inspect Git history, forks, mirrors, logs and cached copies separately. Changes to history or visibility require separate authorization.
+更正采用完整新版本和变更说明，重新确认署名、权利及文件摘要。以前的记录、编号和版本仍可引用。发现紧急风险时，可先在独立工作树生成维护页，随后以最新核实的处置记录重建。以下命令默认预览。核对影响后加 `--apply`，审核变更并发布。
 
-After each publication back up every repository and the latest notice ledger to separate encrypted media. Back up private approvals separately each day. Keep recovery keys apart. Rehearse quarterly in a fresh directory. The target is the most recent verified release, at most 24 hours of ledger loss and one business day for local read-only recovery. Mail, account settings and remote uptime are separate.
+```sh
+python tools/maintain.py --notice RECORD_ID --status hold --reason review --date YYYY-MM-DD
+python tools/maintain.py --notice RECORD_ID --status withdrawn --reason request --date YYYY-MM-DD
+python tools/build.py --release
+```
+
+只有 review、rights、request 三种公开原因。所有版本同步停止在站点展示、索引、引用和下载。通知页只保留最少信息。尽快单独停用相应 Release 附件，并按授权处置公开源仓文件、联系平台处理泄漏。仅隐藏页面不会移除 Release、公开历史、分叉、缓存或已下载副本。不要在公开提交中记录私人争议详情。
+
+## 备份与恢复
+
+每次发布和处置后备份主仓和十二个学科仓的完整 Git 镜像、精确版本、Pages 构建摘要、每个公开附件及校验清单，并保存最新处置记录及独立核验值。Git 镜像不含 Release 附件。私有台账与逐人同意证据每天独立加密备份，密钥分存。不要把这些内容放入公开仓或工作流。独立加密介质与邮箱恢复需分别验证。
+
+季度恢复演练仅在空目录操作。先核对备份清单、提交与镜像完整性，再叠加最新已核实的暂缓和撤回清单。最新清单缺失、被修改或时效不确定时停止重发。逐版校验 ID、版本、文件 SHA-256、目录数、双语链接和授权，核实已撤回的文件未重新出现。离线重建后逐字节比较，再到公开入口核验。恢复期间不得直接回滚到可能含已撤稿内容的旧 Pages 产物。
