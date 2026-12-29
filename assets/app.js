@@ -43,10 +43,56 @@
   }
   function resizeSearch(){
     const input=$('#term');
-    if(input)input.placeholder=innerWidth<360?tr('题名或编号','Title or ID'):innerWidth<700?tr('方法、题名、作者或编号','Method, title, author or ID'):input.dataset.full;
+    if(input)input.placeholder=innerWidth<360?tr('题名或编号','Title or ID'):innerWidth<700?tr('题名、作者或编号','Title, author or ID'):input.dataset.full;
   }
   addEventListener('resize',resizeSearch);
+  // Keep a working next-page link until we know script is available.
+  function progressive(batch) {
+    const nav=$('.pages',batch);
+    if(!nav)return;
+    const next=$('[rel=next]',nav);
+    if(!next)return;
+    const previous=$('[rel=prev]',nav);
+    const status=el('small');
+    status.setAttribute('role','status');
+    let url=next.href;
+    const more=action(batch.dataset.more,async()=>{
+      const top=scrollY;
+      const byKey=more.matches(':focus-visible');
+      more.disabled=true;
+      try {
+        const res=await fetch(url,{credentials:'omit',redirect:'error'});
+        if(!res.ok)throw Error('next');
+        const doc=new DOMParser().parseFromString(await res.text(),'text/html');
+        const articles=all('.batch > article',doc);
+        if(doc.documentElement.lang!==lang()||!articles.length||articles.length>20)throw Error('page');
+        const keys=new Set(all('article h3 a',batch).map(a=>a.getAttribute('href')));
+        for(const a of articles){
+          const key=$('h3 a',a).getAttribute('href');
+          if(keys.has(key)||!key.startsWith(root()+'r/'))throw Error('stale');
+          keys.add(key);
+        }
+        const following=$('.batch a[rel=next]',doc)?.getAttribute('href');
+        if(following && (!following.startsWith(root())||new URL(following,location.origin).origin!==location.origin))throw Error('page route');
+        for(const a of articles)nav.before(a);
+        status.textContent=tr('已显示 ','Showing ')+keys.size+tr(' 条记录',' records');
+        if(following)url=following;
+        else more.remove();
+        if(byKey)$('h3 a',articles[0]).focus({preventScroll:true});
+        if(Math.abs(scrollY-top)<10)scrollTo(0,top);
+      }catch{
+        status.textContent=tr('未能追加，请打开下一页。','Could not load more. Open the next page.');
+        next.href=url;more.replaceWith(next);
+      }finally{more.disabled=false}
+    });
+    more.className='more';
+    nav.replaceChildren(...(previous?[previous]:[]),more,status);
+  }
   function common() {
+    all('.batch').forEach(progressive);
+    if(mobile.matches && !location.pathname.endsWith('/archive/')){
+      all('.archive aside.links details:not(#toc)').forEach(d=>d.open=false);
+    }
     resizeSearch();
     $('.menu').onclick=()=>setMenu(!$('#nav').classList.contains('shown'));
     all('[data-copy]').forEach(btn=>btn.onclick=()=>{
@@ -68,11 +114,10 @@
   const cache=new Map();
   const normalize=s=>s.normalize('NFKC').toLowerCase().replace(/ß/g,'ss').replace(/ς/g,'σ').trim().replace(/\s+/g,' ');
   const root=()=>document.body.dataset.root;
-  const format=(s,n)=>s.replace('{n}',String(n));
+  const format=(s,n)=>(n===1&&s===t.count?t.countOne:n===1&&s===t.show?t.showOne:s).replace('{n}',String(n));
   function ensureWork(){
     if(!$('#work')){
       $('#intro').hidden=true;
-      if($('.invitation'))$('.invitation').hidden=true;
       $('#dynamic').replaceWith($('#dynamic').content.cloneNode(true));
     }
     panel=$('#panel');
@@ -144,7 +189,7 @@
     const records=JSON.parse(new TextDecoder('utf-8',{fatal:true}).decode(bytes));
     if(records.length!==part.count)throw Error('incomplete shard');
     return records.map(r=>{
-      if(!/^(DEMO-\d{3,6}|HW-\d{4}-\d{6})$/.test(r.id))throw Error('invalid identifier');
+      if(!/^HW-\d{4}-\d{6}$/.test(r.id))throw Error('invalid identifier');
       const fields=[r.subject,...r.secondary_subjects];
       const words=normalize([r.id,r.title,r.summary,...Object.values(r.translations),...r.authors,...fields.flatMap(k=>vocab.fields[k]),fields.includes('cs')?'计算机科学 Computer science':'',...r.keywords,...r.method_tags].join(' '));
       return {...r,month:r.first_published.slice(0,7),field:fields,words};
@@ -159,7 +204,9 @@
         if(!cache.has(p.file))cache.set(p.file,shard(p));
         return cache.get(p.file);
       }));
-      return lists.flat();
+      const items=lists.flat();
+      if(new Set(items.map(r=>r.id)).size!==items.length)throw Error('duplicate identifier');
+      return items;
     }catch(error){
       manifest=null;cache.clear();
       if(retry)return load(filters,false);
@@ -201,15 +248,31 @@
       if(!vocab.total){list.append(el('h2',t.empty),anchor(t.scope,root()+'policies/#scope'),el('br'),anchor(t.submit,root()+'submit/'));return}
       list.append(el('h2',t.none),action(t.clear,reset),el('br'),anchor(t.browseAll,root()+'browse/'));return;
     }
-    for(const r of rows.slice((page-1)*20,page*20))list.append(row(r));
-    if(last>1){
-      const nav=el('div','','pages');
-      const move=delta=>{page+=delta;display(rows);$('#count').tabIndex=-1;$('#count').focus()};
-      if(page>1)nav.append(action(t.prev,()=>move(-1)));
-      nav.append(el('span',format(t.page,page).replace('{m}',last)));
-      if(page<last)nav.append(action(t.next,()=>move(1)));
-      list.append(nav);
+    const nav=el('div','','pages'), status=el('small');
+    status.setAttribute('role','status');
+    let shown=0;
+    const more=action(t.more,()=>{
+      ++page;replaceURL();
+      append(true);
+    });
+    more.className='more';
+    function append(clicked){
+      const byKey=clicked && more.matches(':focus-visible');
+      const top=scrollY;
+      let first;
+      for(const r of rows.slice(shown,page*20)){
+        const item=row(r);first??=item;
+        nav.before(item);++shown;
+      }
+      if(shown>=total)more.remove();
+      if(clicked) {
+        status.textContent=tr('已显示 ','Showing ')+shown+tr(' 条记录',' records');
+        if(byKey&&first)$('h3 a',first).focus({preventScroll:true});
+        scrollTo(0,top);
+      }
     }
+    list.append(nav);nav.append(more,status);append(false);
+    if(total<=20)nav.remove();
   }
   async function run(){
     const id=++generation;
@@ -296,7 +359,7 @@
     }
     $('#switch').onclick=async ev=>{
       if(ev.ctrlKey||ev.metaKey||ev.shiftKey||ev.altKey)return;
-      if(!$('#work')&&!input.value)return;
+      if(!input.value&&!location.search)return;
       ev.preventDefault();
       const url=new URL($('#switch').href);
       url.search=shareURL().search;
