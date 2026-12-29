@@ -1,0 +1,50 @@
+{
+  "math": [
+    "数学与统计",
+    "Mathematics and statistics"
+  ],
+  "phys": [
+    "物理与天文",
+    "Physics and astronomy"
+  ],
+  "chem": [
+    "化学",
+    "Chemistry"
+  ],
+  "mat": [
+    "材料",
+    "Materials science"
+  ],
+  "life": [
+    "生命科学",
+    "Life sciences"
+  ],
+  "med": [
+    "医学与健康",
+    "Medicine and health"
+  ],
+  "env": [
+    "环境与地学",
+    "Environmental and Earth sciences"
+  ],
+  "eng": [
+    "工程",
+    "Engineering"
+  ],
+  "cs": [
+    "计算机与数据科学",
+    "Computer science and data science"
+  ],
+  "soc": [
+    "社会科学",
+    "Social sciences"
+  ],
+  "hum": [
+    "人文学科",
+    "Humanities"
+  ],
+  "other": [
+    "跨学科与其他",
+    "Interdisciplinary and other"
+  ]
+}
