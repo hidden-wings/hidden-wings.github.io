@@ -2,9 +2,9 @@
 
 [中文网站](https://hidden-wings.github.io/) · [English website](https://hidden-wings.github.io/en/) · [投稿指南](https://hidden-wings.github.io/submit/) · [Contact](https://hidden-wings.github.io/en/contact/)
 
-跨学科开放获取研究记录库，收录阴性结果、复现未达标和方法失败的研究。创办人及管理员为 [Augustus Ji（季佳康）](https://augustusji.github.io/zh/)。投稿及联系邮箱为 jiakangji2@gmail.com。当前暂停收稿，请只发送咨询、更正或权利请求。请勿通过 Issues、PR 或讨论区提交稿件或联系资料。
+跨学科开放获取研究记录库，收录阴性结果、复现未达标和方法失败的研究。创办人及管理员为 [Augustus Ji](https://augustusji.github.io/zh/)。他定期查看 Gmail，开放收稿后由他本人逐件审核。投稿及联系邮箱为 jiakangji2@gmail.com。当前暂停收稿，请只发送咨询、更正或权利请求。请勿通过 Issues、PR 或讨论区提交稿件或联系资料。
 
-HiddenWings is an independent, open-access research archive founded and managed by [Augustus Ji](https://augustusji.github.io/). It covers null results, unsuccessful replications and methods that did not work. Submissions are paused. Please use jiakangji2@gmail.com for questions and rights requests. Keep manuscripts and personal information out of public GitHub discussions.
+HiddenWings is an independent, open-access research archive founded and managed by [Augustus Ji](https://augustusji.github.io/). It covers null results, unsuccessful replications and methods that did not work. Augustus Ji checks Gmail regularly and reviews each submission personally when intake is open. Submissions are paused. Please use jiakangji2@gmail.com for questions and rights requests. Keep manuscripts and personal information out of public GitHub discussions.
 
 ## Collections
 
